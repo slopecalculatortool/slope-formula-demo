@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Slope Formula Explained With a Simple Demo</title>
+<meta name="description" content="Learn the slope formula with a worked example and a small interactive demo that shows the rise, the run and the slope for any two points.">
+<style>
+body { font-family: system-ui, sans-serif; line-height: 1.65; color: #1f2933; background: #fff; max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { line-height: 1.2; }
+h2 { margin-top: 2em; }
+a { color: #0b5cad; }
+.formula { font-size: 1.2em; font-weight: 700; }
+.demo { background: #f2f6fa; border: 1px solid #cbd6e2; border-radius: 8px; padding: 16px; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.fields label { font-weight: 600; }
+.fields input { display: block; width: 100%; box-sizing: border-box; font: inherit; padding: 8px; margin-top: 4px; border: 1px solid #7b8794; border-radius: 6px; }
+button { font: inherit; font-weight: 600; margin-top: 14px; padding: 10px 18px; border: 0; border-radius: 6px; background: #0b5cad; color: #fff; cursor: pointer; }
+#result { margin-top: 14px; }
+#result p { margin: 4px 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #cbd6e2; padding: 8px 10px; text-align: left; }
+th { background: #f2f6fa; }
+</style>
+</head>
+<body>
+<main>
+<h1>The Slope Formula Explained With a Simple Demo</h1>
+<p>The slope formula turns two points into one number that tells you how steep a line is. This page explains each part of the formula, works through an example, and gives you a small demo to test your own points.</p>
+
+<h2>The formula</h2>
+<p class="formula">m = (y2 - y1) / (x2 - x1)</p>
+<ul>
+<li><strong>m</strong> is the slope.</li>
+<li><strong>(x1, y1)</strong> is the first point.</li>
+<li><strong>(x2, y2)</strong> is the second point.</li>
+</ul>
+<p>The top of the fraction is the rise, which is the change in height. The bottom is the run, which is the change from left to right. That is why people describe slope as "rise over run."</p>
+
+<h2>Try the demo</h2>
+<form class="demo" id="demo" novalidate>
+<div class="fields">
+<label>x1 <input id="x1" type="number" step="any" value="1"></label>
+<label>y1 <input id="y1" type="number" step="any" value="3"></label>
+<label>x2 <input id="x2" type="number" step="any" value="5"></label>
+<label>y2 <input id="y2" type="number" step="any" value="11"></label>
+</div>
+<button type="submit">Find the slope</button>
+<div id="result" aria-live="polite"></div>
+</form>
+<p>Change one number at a time and watch what happens. Raise y2 and the slope goes up. Make y2 smaller than y1, while x2 stays to the right of x1, and the slope turns negative.</p>
+
+<h2>A worked example</h2>
+<p>Find the slope of the line through (1, 3) and (5, 11).</p>
+<ol>
+<li>Rise: 11 - 3 = 8</li>
+<li>Run: 5 - 1 = 4</li>
+<li>Slope: 8 / 4 = 2</li>
+</ol>
+<p>A slope of 2 means the line climbs two units for every one unit it moves to the right.</p>
+<p>Here is a falling line, through (2, 7) and (6, -1). The rise is -1 - 7 = -8 and the run is 6 - 2 = 4, so the slope is -8 / 4 = -2. The negative sign shows that the line drops from left to right.</p>
+
+<h2>What the answer tells you</h2>
+<table>
+<thead><tr><th>Slope</th><th>What the line does</th></tr></thead>
+<tbody>
+<tr><td>Positive</td><td>Rises from left to right</td></tr>
+<tr><td>Negative</td><td>Falls from left to right</td></tr>
+<tr><td>Zero</td><td>Stays flat</td></tr>
+<tr><td>Undefined</td><td>Goes straight up and down</td></tr>
+</tbody>
+</table>
+<p>A vertical line has a run of 0. Division by zero is not possible, so the slope is undefined. Try x1 = 3 and x2 = 3 in the demo to see this case.</p>
+
+<h2>How the demo works</h2>
+<p>The code follows the same three steps you would use on paper. It subtracts the y-values, subtracts the x-values, and then divides. Before dividing, it checks whether the run is 0. If both points are identical, it asks for two different points, because one point cannot define a line.</p>
+<p>You can read the full source code in <a href="https://github.com/ruhmayahya2-maker/slope-formula-demo">this repository</a> and reuse it in your own project.</p>
+
+<h2>Need more than the slope?</h2>
+<p>This demo is kept small on purpose. For the line equation, angle, graph and midpoint, use our <a href="https://slopecalculatortool.com/">free slope calculator with steps</a>. It is handy for checking homework after you have tried the problem yourself.</p>
+
+<h2>Quick practice</h2>
+<ol>
+<li>(0, 2) and (3, 14)</li>
+<li>(-4, 5) and (2, 2)</li>
+<li>(6, 1) and (6, 9)</li>
+</ol>
+<p><strong>Answers:</strong> 1) 4, 2) -1/2, 3) undefined</p>
+</main>
+<script>
+var form = document.getElementById("demo");
+var result = document.getElementById("result");
+
+function tidy(n) { return Number(n.toFixed(6)); }
+function wrap(n) { return n < 0 ? "(" + n + ")" : String(n); }
+
+function show(lines) {
+  result.textContent = "";
+  lines.forEach(function (line) {
+    var p = document.createElement("p");
+    p.textContent = line;
+    result.appendChild(p);
+  });
+}
+
+function findSlope(event) {
+  if (event) { event.preventDefault(); }
+  var v = ["x1", "y1", "x2", "y2"].map(function (id) {
+    return document.getElementById(id).valueAsNumber;
+  });
+  if (v.some(isNaN)) { show(["Enter a number in all four boxes."]); return; }
+  var rise = tidy(v[3] - v[1]);
+  var run = tidy(v[2] - v[0]);
+  if (rise === 0 && run === 0) {
+    show(["Both points are the same. Enter two different points."]);
+    return;
+  }
+  var steps = [
+    "Rise: " + v[3] + " - " + wrap(v[1]) + " = " + rise,
+    "Run: " + v[2] + " - " + wrap(v[0]) + " = " + run
+  ];
+  if (run === 0) {
+    steps.push("Slope: undefined, because the run is 0 (vertical line).");
+  } else {
+    steps.push("Slope: " + rise + " / " + wrap(run) + " = " + (tidy(rise / run) || 0));
+  }
+  show(steps);
+}
+
+form.addEventListener("submit", findSlope);
+findSlope();
+</script>
+</body>
+</html>
